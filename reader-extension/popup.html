@@ -7,18 +7,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <style>
     :root {
-      --bg:      #0a0a0f;
-      --surface: #13131a;
-      --surf2:   #1c1c27;
-      --border:  rgba(255,255,255,0.07);
-      --accent:  #7c6aff;
-      --accent2: #ff6a9e;
-      --glow:    rgba(124,106,255,0.3);
-      --text:    #f0f0f8;
-      --muted:   #7070a0;
-      --success: #4ade80;
-      --danger:  #f87171;
-      --warn:    #fbbf24;
+      --bg:       #0a0a0f;
+      --surface:  #13131a;
+      --surface2: #1c1c27;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #7c6aff;
+      --accent2:  #ff6a9e;
+      --glow:     rgba(124,106,255,0.3);
+      --text:     #f0f0f8;
+      --muted:    #7070a0;
+      --success:  #4ade80;
+      --danger:   #f87171;
+      --warn:     #fbbf24;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{
@@ -33,7 +33,7 @@
     }
     .container{position:relative;z-index:1}
 
-    /* Header */
+    /* ─ Header ─ */
     .header{padding:16px 20px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
     .logo-wrap{
       width:36px;height:36px;
@@ -54,38 +54,42 @@
     .status-dot.paused{background:var(--warn);box-shadow:0 0 8px var(--warn)}
     @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
 
-    /* Warning */
+    /* ─ Warning banner ─ */
     .warn-banner{
-      display:none;margin:10px 20px 0;
-      background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);
-      border-radius:8px;padding:10px 12px;gap:8px;align-items:flex-start;
+      display:none; margin:10px 20px 0;
+      background:rgba(251,191,36,0.1); border:1px solid rgba(251,191,36,0.3);
+      border-radius:8px; padding:10px 12px; gap:8px;
+      align-items:flex-start;
     }
     .warn-banner.show{display:flex}
-    .warn-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+    .warn-icon{font-size:16px;flex-shrink:0;margin-top:1px}
     .warn-text{font-size:12px;line-height:1.5;color:var(--warn)}
     .warn-text strong{display:block;font-weight:600;margin-bottom:2px}
 
-    /* Progress */
+    /* ─ Progress ─ */
     .progress-wrap{padding:12px 20px 0}
     .progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}
-    .progress-track{height:4px;background:var(--surf2);border-radius:99px;overflow:hidden}
+    .progress-track{height:4px;background:var(--surface2);border-radius:99px;overflow:hidden}
     .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s}
 
-    /* Word preview */
+    /* ─ Word preview ─ */
     .word-preview{
       margin:10px 20px 0;padding:9px 12px;
       background:var(--surface);border:1px solid var(--border);border-radius:10px;
       min-height:36px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;
     }
     .word-chip{font-size:13px;color:var(--muted);transition:all .15s}
-    .word-chip.current{color:var(--text);background:var(--accent);padding:1px 6px;border-radius:4px;font-weight:500}
+    .word-chip.current{
+      color:var(--text);background:var(--accent);
+      padding:1px 6px;border-radius:4px;font-weight:500;
+    }
     .placeholder-text{font-size:12px;color:var(--muted);font-style:italic}
 
-    /* Controls */
+    /* ─ Controls ─ */
     .controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 20px 12px}
     .btn{border:none;cursor:pointer;border-radius:10px;transition:all .2s;display:flex;align-items:center;justify-content:center;font-family:inherit}
     .btn:active{transform:scale(.93)}
-    .btn-icon{width:40px;height:40px;background:var(--surf2);color:var(--muted);border:1px solid var(--border)}
+    .btn-icon{width:40px;height:40px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
     .btn-icon:hover{background:var(--surface);color:var(--text);border-color:rgba(255,255,255,.15)}
     .btn-icon svg{width:16px;height:16px}
     .btn-play{
@@ -98,43 +102,30 @@
     .btn-stop{background:rgba(248,113,113,.1);color:var(--danger);border:1px solid rgba(248,113,113,.2)}
     .btn-stop:hover{background:rgba(248,113,113,.2)}
 
-    /* Click-mode badge */
+    /* ─ Click-mode badge ─ */
     .click-mode-badge{
-      display:none;margin:0 20px 8px;
-      background:rgba(124,106,255,.15);border:1px solid rgba(124,106,255,.4);
-      border-radius:8px;padding:7px 12px;font-size:12px;color:var(--accent);
-      align-items:center;gap:8px;
+      display:none; margin:0 20px 10px;
+      background:rgba(124,106,255,0.15); border:1px solid rgba(124,106,255,0.4);
+      border-radius:8px; padding:8px 12px; font-size:12px; color:var(--accent);
+      align-items:center; gap:8px;
     }
     .click-mode-badge.show{display:flex}
+    .click-mode-badge svg{width:14px;height:14px;fill:var(--accent);flex-shrink:0}
 
+    /* ─ Divider ─ */
     .divider{height:1px;background:var(--border);margin:0 20px}
 
-    /* Settings */
-    .settings{padding:12px 20px 14px;display:flex;flex-direction:column;gap:12px}
+    /* ─ Settings ─ */
+    .settings{padding:12px 20px 16px;display:flex;flex-direction:column;gap:13px}
     .setting-row{display:flex;flex-direction:column;gap:6px}
     .setting-label{display:flex;justify-content:space-between;align-items:center}
     .setting-label span:first-child{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
     .setting-label .val{font-size:12px;font-family:'Syne',sans-serif;color:var(--accent);font-weight:600}
-
-    input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--surf2);border-radius:99px;outline:none;cursor:pointer}
-    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--glow);cursor:pointer}
-
-    /* Voice section */
-    .voice-section{display:flex;flex-direction:column;gap:6px}
-    .voice-header{display:flex;justify-content:space-between;align-items:center}
-    .voice-header span{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
-
-    /* Quality pill tabs */
-    .quality-tabs{display:flex;gap:4px}
-    .q-tab{
-      padding:3px 8px;border-radius:99px;font-size:11px;cursor:pointer;
-      background:var(--surf2);color:var(--muted);border:1px solid var(--border);
-      transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif;
-    }
-    .q-tab.active{background:var(--accent);color:white;border-color:var(--accent)}
-
+    input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--surface2);border-radius:99px;outline:none;cursor:pointer}
+    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--glow);cursor:pointer;transition:box-shadow .2s}
+    input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 14px var(--glow)}
     select{
-      width:100%;background:var(--surf2);color:var(--text);
+      width:100%;background:var(--surface2);color:var(--text);
       border:1px solid var(--border);border-radius:8px;
       padding:8px 28px 8px 10px;font-size:13px;font-family:'DM Sans',sans-serif;
       outline:none;cursor:pointer;appearance:none;
@@ -142,24 +133,22 @@
       background-repeat:no-repeat;background-position:right 10px center;
       transition:border-color .2s;
     }
+    select:hover{border-color:rgba(255,255,255,.15)}
     select:focus{border-color:var(--accent)}
 
-    /* Voice hint */
-    .voice-hint{font-size:11px;color:var(--muted);line-height:1.4}
-    .voice-hint span{color:var(--accent)}
-
-    /* Toggles */
-    .toggles-row{display:flex;justify-content:space-between;padding:0 20px 14px;gap:20px}
+    /* ─ Toggles row ─ */
+    .toggles-row{display:flex;justify-content:space-between;align-items:center;padding:0 20px 14px;gap:20px}
     .toggle-item{display:flex;align-items:center;gap:8px;flex:1}
     .toggle-text{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);white-space:nowrap}
     .toggle{position:relative;width:36px;height:20px;flex-shrink:0}
     .toggle input{opacity:0;width:0;height:0}
-    .toggle-track{position:absolute;inset:0;background:var(--surf2);border-radius:99px;border:1px solid var(--border);cursor:pointer;transition:background .3s}
+    .toggle-track{position:absolute;inset:0;background:var(--surface2);border-radius:99px;border:1px solid var(--border);cursor:pointer;transition:background .3s}
     .toggle-track::after{content:'';position:absolute;left:2px;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:var(--muted);transition:all .3s}
     .toggle input:checked + .toggle-track{background:var(--accent);border-color:var(--accent)}
     .toggle input:checked + .toggle-track::after{left:18px;background:white}
 
-    .footer{padding:8px 20px 14px}
+    /* ─ Footer ─ */
+    .footer{padding:8px 20px 14px;display:flex;align-items:center;justify-content:space-between}
     .footer-tip{font-size:11px;color:var(--muted)}
   </style>
 </head>
@@ -178,12 +167,12 @@
     <div class="status-dot" id="statusDot"></div>
   </div>
 
-  <!-- Warning -->
+  <!-- Warning Banner (login wall / not enough content) -->
   <div class="warn-banner" id="warnBanner">
     <div class="warn-icon">⚠️</div>
     <div class="warn-text">
       <strong id="warnTitle">Content not accessible</strong>
-      <span id="warnBody">Sign in to the page first, then try again.</span>
+      <span id="warnBody">This page may require you to sign in first, or the content is loaded inside a protected iframe.</span>
     </div>
   </div>
 
@@ -198,17 +187,18 @@
     </div>
   </div>
 
-  <!-- Word preview -->
+  <!-- Word Preview -->
   <div class="word-preview" id="wordPreview">
     <span class="placeholder-text">Press play to start reading…</span>
   </div>
 
-  <!-- Click-mode badge -->
+  <!-- Click-mode active badge -->
   <div class="click-mode-badge" id="clickBadge">
-    👆 Click any word on the page to jump there
+    <svg viewBox="0 0 24 24"><path d="M13.64 2.45a1 1 0 0 0-1.28 0L3 9.78V21a1 1 0 0 0 1 1h6v-5h4v5h6a1 1 0 0 0 1-1V9.78l-7.36-7.33z"/></svg>
+    Click any word on the page to start reading from there
   </div>
 
-  <!-- Controls -->
+  <!-- Playback Controls -->
   <div class="controls">
     <button class="btn btn-icon" id="btnRewind" title="Rewind 10 words">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V2L7 7l5 5V8a7 7 0 1 1-7 7H3a9 9 0 1 0 9-9z"/></svg>
@@ -225,44 +215,29 @@
 
   <!-- Settings -->
   <div class="settings">
-
-    <!-- Speed -->
     <div class="setting-row">
       <div class="setting-label">
         <span>Reading Speed</span>
-        <span class="val" id="speedVal">0.9×</span>
+        <span class="val" id="speedVal">1.0×</span>
       </div>
-      <input type="range" id="speedRange" min="0.5" max="2.0" step="0.05" value="0.9"/>
+      <input type="range" id="speedRange" min="0.5" max="2.5" step="0.1" value="1.0"/>
     </div>
-
-    <!-- Pitch -->
     <div class="setting-row">
       <div class="setting-label">
         <span>Pitch</span>
         <span class="val" id="pitchVal">1.0</span>
       </div>
-      <input type="range" id="pitchRange" min="0.7" max="1.3" step="0.05" value="1.0"/>
+      <input type="range" id="pitchRange" min="0.5" max="2" step="0.1" value="1.0"/>
     </div>
-
-    <!-- Voice -->
-    <div class="voice-section">
-      <div class="voice-header">
-        <span>Voice</span>
-        <div class="quality-tabs">
-          <button class="q-tab active" data-filter="natural">✦ Natural</button>
-          <button class="q-tab" data-filter="english">English</button>
-          <button class="q-tab" data-filter="all">All</button>
-        </div>
-      </div>
+    <div class="setting-row">
+      <div class="setting-label"><span>Voice</span></div>
       <select id="voiceSelect"><option>Loading voices…</option></select>
-      <div class="voice-hint">✦ = neural/natural quality · Best voices listed first</div>
     </div>
-
   </div>
 
   <div class="divider"></div>
 
-  <!-- Toggles -->
+  <!-- Toggle row -->
   <div class="toggles-row">
     <div class="toggle-item">
       <span class="toggle-text">Highlight</span>
@@ -280,6 +255,7 @@
     </div>
   </div>
 
+  <!-- Footer -->
   <div class="footer">
     <div class="footer-tip">Select text first, or reads full page</div>
   </div>
